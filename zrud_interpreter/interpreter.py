@@ -49,6 +49,11 @@ class Interpreter:
         try:
             for statement in statements:
                 self.execute(statement)
+            # Auto-invoke main() if defined (systems language convention)
+            if "main" in self.locals:
+                main_fn = self.locals["main"]
+                if isinstance(main_fn, ZrudFunction):
+                    main_fn.call(self, [])
         except ZrudRuntimeError as err:
             print(f"Runtime error: {err}")
 
