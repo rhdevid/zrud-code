@@ -1,0 +1,66 @@
+// std/net/http.zrud
+// Async HTTP client & server for Zrud Code
+// Created by RHDev
+
+interface HttpRequest {
+    method: string;
+    path: string;
+    headers: Array<Array<string>>;
+    body: string;
+}
+
+interface HttpResponse {
+    status: i32;
+    headers: Array<Array<string>>;
+    body: string;
+}
+
+interface HttpServer {
+    fn listen(port: u16) -> void;
+    fn on(path: string, handler: fn(HttpRequest) -> HttpResponse) -> void;
+}
+
+impl HttpServer for AsyncTcpServer {
+    fn listen(port: u16) -> void {
+        @syscall(bind, port);
+        @syscall(listen);
+        print("HTTP server listening on port " + port);
+    }
+
+    fn on(path: string, handler: fn(HttpRequest) -> HttpResponse) -> void {
+        // register route handler
+    }
+}
+
+async fn handleRequest(req: HttpRequest) -> HttpResponse {
+    match req.path {
+        "/" => {
+            return HttpResponse {
+                status: 200,
+                headers: [["Content-Type", "text/html"]],
+                body: "<h1>Hello from Zrud Code!</h1>"
+            };
+        }
+        "/json" => {
+            return HttpResponse {
+                status: 200,
+                headers: [["Content-Type", "application/json"]],
+                body: "{\"message\": \"Hello, Zrud!\"}"
+            };
+        }
+        _ => {
+            return HttpResponse {
+                status: 404,
+                headers: [["Content-Type", "text/plain"]],
+                body: "Not Found"
+            };
+        }
+    }
+}
+
+fn main() -> void {
+    const server: AsyncTcpServer = new AsyncTcpServer();
+    server.on("/", handleRequest);
+    server.listen(8080);
+    print("Server running at http://localhost:8080");
+}
