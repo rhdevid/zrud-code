@@ -9,6 +9,7 @@
   <a href="https://github.com/rhdevid/zrud-code/actions/workflows/ci.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/rhdevid/zrud-code/ci.yml?branch=main&label=CI&logo=github-actions" alt="Build Status">
   </a>
+  
   <a href="https://github.com/rhdevid/zrud-code/releases">
     <img src="https://img.shields.io/github/v/release/rhdevid/zrud-code?label=version&logo=github" alt="Version">
   </a>
