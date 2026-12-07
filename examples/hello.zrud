@@ -1,0 +1,5 @@
+fn main() -> void {
+    const nama: string = "Zrud Code";
+    print("Halo, " + nama + "!");
+    print("Bahasa pemrograman cepat dan ringan.");
+}
