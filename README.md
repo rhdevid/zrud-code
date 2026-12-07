@@ -13,6 +13,7 @@
   <a href="https://github.com/rhdevid/zrud-code/releases">
     <img src="https://img.shields.io/github/v/release/rhdevid/zrud-code?label=version&logo=github" alt="Version">
   </a>
+  
   <a href="LICENSE">
     <img src="https://img.shields.io/github/license/rhdevid/zrud-code?label=license" alt="License">
   </a>
