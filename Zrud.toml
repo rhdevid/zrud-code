@@ -1,0 +1,33 @@
+[project]
+name = "my-app"
+version = "0.1.0"
+edition = "2026"
+description = "A Zrud Code application"
+license = "MIT"
+repository = "https://github.com/rhdevid/zrud-code"
+
+[dependencies]
+std = "1.0"
+
+[target]
+arch = "x86_64-linux"
+# Supported targets:
+#   x86_64-linux   - Linux 64-bit
+#   x86_64-windows - Windows 64-bit
+#   aarch64-macos  - macOS ARM64
+#   wasm32         - WebAssembly
+
+[profile]
+level = "release"
+#   dev    - Debug build, no optimizations
+#   release - Optimized build for production
+
+[package]
+# Optional: publish to zrud package registry
+publish = false
+registry = "https://pkg.zrud.dev"
+
+[scripts]
+# Custom build scripts
+pre-build = "zrud fmt"
+post-build = "zrud test"
