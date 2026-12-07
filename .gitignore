@@ -1,0 +1,30 @@
+# Build artifacts
+/build/
+/dist/
+*.o
+*.obj
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Zrud
+*.zrudc
+*.zdc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
